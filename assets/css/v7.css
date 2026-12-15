@@ -165,3 +165,21 @@
 .ghero h1 .r{color:var(--red)}
 .mast nav ul{gap:2.2rem}.mast nav a{white-space:nowrap}
 @media (max-width:1279px){.mast nav ul{gap:1.4rem}.mast nav a{font-size:.82rem}}
+/* v8: artist pages, chips, quick form */
+.achips{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.achip{display:inline-block;padding:.75rem 1.2rem;border:1px solid var(--hair);font-family:var(--mono,monospace);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);text-decoration:none;transition:border-color .2s,color .2s}
+.achip:hover{border-color:var(--red);color:var(--red)}
+.lanes.alist{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1023px){.lanes.alist{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.lanes.alist{grid-template-columns:1fr}}
+.qform .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.qform .two{grid-template-columns:1fr}}
+.lanes.alist .lane:nth-child(n){grid-column:auto;grid-row:auto}
+.lcards.c4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1023px){.lcards.c4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.lcards.c4{grid-template-columns:1fr}}
+.lanes.alist{grid-template-columns:repeat(5,1fr)}
+.lanes.alist .lane{min-height:24rem}
+.lanes.alist .lane b{font-size:1.9rem}
+@media (max-width:1199px){.lanes.alist{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.lanes.alist{grid-template-columns:1fr}}

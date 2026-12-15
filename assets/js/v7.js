@@ -5,8 +5,11 @@
   const TO = 'Chris@VoteInfluencers.com';
   const FREE = /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|me|ymail|protonmail)\./i;
   const BUDGETS = ['Under $5,000', '$5,000 to $15,000', '$15,000 to $30,000', '$30,000 to $75,000', '$75,000 to $150,000', '$150,000 or more'];
-  const q = new URLSearchParams(location.search).get('type');
+  const P = new URLSearchParams(location.search), q = P.get('type');
   if (q && f.event.querySelector(`option[value="${q}"]`)) f.event.value = q;
+  const pb = P.get('budget'); if (pb && [...f.budget.options].some(o => o.value === pb)) f.budget.value = pb;
+  const pd = P.get('date'); if (pd && /^\d{4}-\d{2}-\d{2}$/.test(pd)) f.date.value = pd;
+  const pa = P.get('artist'); if (pa && f.artists && !f.artists.value) f.artists.value = pa.slice(0, 80);
   const d = new Date(); d.setDate(d.getDate() + 7); f.date.min = d.toISOString().slice(0, 10);
 
   const val = n => { const el = f.elements[n]; return el ? (el.value || '').trim() : ''; };
